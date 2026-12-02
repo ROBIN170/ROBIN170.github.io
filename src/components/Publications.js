@@ -1,17 +1,24 @@
 import React from "react";
 import { portfolioData } from "../data/portfolioData";
+import { useScrollReveal } from "../hooks/useScrollReveal";
+import TiltCard from "./TiltCard";
 
 export default function Publications() {
   const { publications, certifications } = portfolioData;
+  const [sectionRef, isVisible] = useScrollReveal();
 
   return (
-    <section id="publications" className="dev-section">
+    <section
+      id="publications"
+      ref={sectionRef}
+      className={`dev-section reveal-section ${isVisible ? "is-visible" : ""}`}
+    >
       <span className="section-meta">Research &amp; Credentials</span>
       <h2 className="section-heading">Publications &amp; Certifications</h2>
 
       <div className="pub-grid">
         {publications.map((pub, idx) => (
-          <div key={idx} className="pub-card">
+          <TiltCard key={idx} accentColor="#38bdf8" className="pub-card">
             <span className="pub-badge">
               <i className="fa-solid fa-book-open" /> Peer-Reviewed Publication
             </span>
@@ -26,14 +33,14 @@ export default function Publications() {
               rel="noopener noreferrer"
               className="project-link"
             >
-              {pub.linkLabel}{" "}
+              <span>{pub.linkLabel}</span>
               <i className="fa-solid fa-arrow-up-right-from-square" />
             </a>
-          </div>
+          </TiltCard>
         ))}
 
         {certifications.map((cert, idx) => (
-          <div key={idx} className="pub-card cert-card">
+          <TiltCard key={idx} accentColor="#34d399" className="pub-card cert-card">
             <span className="pub-badge cert-badge">
               <i className="fa-solid fa-certificate" /> Certification
             </span>
@@ -46,10 +53,10 @@ export default function Publications() {
               rel="noopener noreferrer"
               className="project-link"
             >
-              {cert.linkLabel}{" "}
+              <span>{cert.linkLabel}</span>
               <i className="fa-solid fa-arrow-up-right-from-square" />
             </a>
-          </div>
+          </TiltCard>
         ))}
       </div>
     </section>

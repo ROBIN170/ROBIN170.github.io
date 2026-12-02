@@ -1,31 +1,45 @@
 import React from "react";
 import { portfolioData } from "../data/portfolioData";
+import { useScrollReveal } from "../hooks/useScrollReveal";
+import TiltCard from "./TiltCard";
 
 export default function About() {
   const { about } = portfolioData;
+  const [sectionRef, isVisible] = useScrollReveal();
 
   return (
-    <section id="about" className="dev-section">
+    <section
+      id="about"
+      ref={sectionRef}
+      className={`dev-section reveal-section ${isVisible ? "is-visible" : ""}`}
+    >
       <span className="section-meta">About Us / Who Am I?</span>
       <h2 className="section-heading">About Me</h2>
       <p className="about-summary">{about.summary}</p>
 
       <div className="expertise-grid">
         {about.expertise.map((item, idx) => (
-          <div
+          <TiltCard
             key={idx}
+            accentColor={item.accent}
             className="expertise-card"
-            style={{ borderBottomColor: item.accent }}
+            style={{
+              borderBottomColor: item.accent,
+              transitionDelay: `${idx * 90}ms`
+            }}
           >
             <div
               className="expertise-icon"
-              style={{ backgroundColor: item.accent }}
+              style={{
+                backgroundColor: item.accent,
+                boxShadow: `0 10px 24px -4px ${item.accent}88`
+              }}
             >
               <i className={item.icon} />
             </div>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
-          </div>
+          </TiltCard>
         ))}
       </div>
 
@@ -41,7 +55,10 @@ export default function About() {
               <div className="progress-track">
                 <div
                   className="progress-fill"
-                  style={{ width: `${lang.proficiency}%` }}
+                  style={{
+                    width: isVisible ? `${lang.proficiency}%` : "0%",
+                    transitionDelay: `${200 + idx * 150}ms`
+                  }}
                 />
               </div>
             </div>

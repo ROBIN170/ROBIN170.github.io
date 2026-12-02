@@ -2,16 +2,16 @@ import React, { useState } from "react";
 import { portfolioData } from "../data/portfolioData";
 
 const navItems = [
-  { id: "introduction", label: "Introduction" },
-  { id: "about", label: "About" },
-  { id: "timeline", label: "Timeline" },
-  { id: "projects", label: "Projects" },
-  { id: "publications", label: "Publications" },
-  { id: "skills", label: "Skills" },
-  { id: "contact", label: "Contact" }
+  { id: "introduction", label: "Introduction", icon: "fa-solid fa-sparkles" },
+  { id: "about", label: "About", icon: "fa-solid fa-user-astronaut" },
+  { id: "timeline", label: "Timeline", icon: "fa-solid fa-timeline" },
+  { id: "projects", label: "Projects", icon: "fa-solid fa-layer-group" },
+  { id: "publications", label: "Publications", icon: "fa-solid fa-book-open" },
+  { id: "skills", label: "Skills", icon: "fa-solid fa-microchip" },
+  { id: "contact", label: "Contact", icon: "fa-solid fa-paper-plane" }
 ];
 
-export default function Sidebar({ activeSection }) {
+export default function Sidebar({ activeSection, theme, onToggleTheme }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { personal } = portfolioData;
 
@@ -41,8 +41,25 @@ export default function Sidebar({ activeSection }) {
       )}
 
       <aside className={`dev-sidebar ${mobileOpen ? "open" : ""}`}>
+        <div className="sidebar-top-controls">
+          <span className="status-pill">
+            <span className="status-dot" /> Available for AI / ML
+          </span>
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={onToggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          >
+            <i className={theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon"} />
+          </button>
+        </div>
+
         <div className="sidebar-profile">
-          <div className="avatar-circle">{personal.initials}</div>
+          <div className="avatar-halo">
+            <div className="avatar-circle">{personal.initials}</div>
+          </div>
           <h1 className="sidebar-name">{personal.fullName}</h1>
           <span className="sidebar-role">{personal.role}</span>
           <a href={`mailto:${personal.email}`} className="sidebar-email">
@@ -50,19 +67,23 @@ export default function Sidebar({ activeSection }) {
           </a>
         </div>
 
-        <nav className="sidebar-nav">
+        <nav className="sidebar-nav" aria-label="Primary">
           <ul>
-            {navItems.map((item) => (
-              <li key={item.id}>
-                <button
-                  type="button"
-                  className={activeSection === item.id ? "active" : ""}
-                  onClick={() => handleNavClick(item.id)}
-                >
-                  {item.label}
-                </button>
-              </li>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    className={isActive ? "active" : ""}
+                    onClick={() => handleNavClick(item.id)}
+                  >
+                    <span className="nav-indicator" />
+                    <span className="nav-label">{item.label}</span>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
@@ -104,9 +125,7 @@ export default function Sidebar({ activeSection }) {
         </div>
 
         <div className="sidebar-footer">
-          <p>
-            Built with React &bull; Hosted on GitHub Pages
-          </p>
+          <p>Built with React &bull; Hosted on GitHub Pages</p>
         </div>
       </aside>
     </>
