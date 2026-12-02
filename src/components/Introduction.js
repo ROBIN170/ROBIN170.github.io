@@ -3,9 +3,9 @@ import { portfolioData } from "../data/portfolioData";
 import HeroCanvas from "./HeroCanvas";
 
 const spotlightRoles = [
-  "Machine Learning Engineer",
-  "AI Researcher & GNN Specialist",
-  "Speech & NLP Developer",
+  "Machine Learning & Data Analysis",
+  "AI Researcher",
+  "Speech & Natural Language Processing",
   "Full-Stack Web Developer"
 ];
 
@@ -52,7 +52,7 @@ export default function Introduction() {
       icon: "fa-solid fa-award"
     },
     {
-      value: `${education.length}`,
+      value: `2`,
       label: "Academic Degrees",
       icon: "fa-solid fa-graduation-cap"
     }

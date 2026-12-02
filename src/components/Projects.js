@@ -1,12 +1,10 @@
 import React, { useMemo, useState } from "react";
 import { portfolioData } from "../data/portfolioData";
-import { useScrollReveal } from "../hooks/useScrollReveal";
 import TiltCard from "./TiltCard";
 
 export default function Projects() {
   const { projects } = portfolioData;
   const [selectedTag, setSelectedTag] = useState("All");
-  const [sectionRef, isVisible] = useScrollReveal();
 
   const filterTags = useMemo(() => {
     const tags = new Set(["All"]);
@@ -22,11 +20,7 @@ export default function Projects() {
   }, [projects, selectedTag]);
 
   return (
-    <section
-      id="projects"
-      ref={sectionRef}
-      className={`dev-section reveal-section ${isVisible ? "is-visible" : ""}`}
-    >
+    <section id="projects" className="dev-section">
       <div className="section-header-flex">
         <div>
           <span className="section-meta">My Work</span>
@@ -55,10 +49,7 @@ export default function Projects() {
             key={proj.title}
             accentColor={proj.accent}
             className="project-card"
-            style={{
-              borderTopColor: proj.accent,
-              transitionDelay: `${idx * 90}ms`
-            }}
+            style={{ borderTopColor: proj.accent }}
           >
             <div className="project-card-top">
               <span className="project-category">{proj.category}</span>

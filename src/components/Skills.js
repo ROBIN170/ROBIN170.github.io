@@ -1,12 +1,10 @@
 import React, { useState } from "react";
 import { portfolioData } from "../data/portfolioData";
-import { useScrollReveal } from "../hooks/useScrollReveal";
 
 export default function Skills() {
   const { skills } = portfolioData;
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
-  const [sectionRef, isVisible] = useScrollReveal();
 
   const visibleGroups = skills.filter(
     (group) => activeCategory === "All" || group.category === activeCategory
@@ -15,11 +13,7 @@ export default function Skills() {
   const normalizedQuery = searchTerm.trim().toLowerCase();
 
   return (
-    <section
-      id="skills"
-      ref={sectionRef}
-      className={`dev-section reveal-section ${isVisible ? "is-visible" : ""}`}
-    >
+    <section id="skills" className="dev-section">
       <div className="section-header-flex">
         <div>
           <span className="section-meta">My Specialty</span>
@@ -69,12 +63,8 @@ export default function Skills() {
       </div>
 
       <div className="skills-grid">
-        {visibleGroups.map((group, idx) => (
-          <div
-            key={group.category}
-            className="skill-group-card"
-            style={{ transitionDelay: `${idx * 80}ms` }}
-          >
+        {visibleGroups.map((group) => (
+          <div key={group.category} className="skill-group-card">
             <h3 style={{ borderLeftColor: group.color }}>{group.category}</h3>
             <div className="skill-pills">
               {group.items.map((skill, sIdx) => {

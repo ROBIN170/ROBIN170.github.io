@@ -1,18 +1,12 @@
 import React from "react";
 import { portfolioData } from "../data/portfolioData";
-import { useScrollReveal } from "../hooks/useScrollReveal";
 import TiltCard from "./TiltCard";
 
 export default function Publications() {
   const { publications, certifications } = portfolioData;
-  const [sectionRef, isVisible] = useScrollReveal();
 
   return (
-    <section
-      id="publications"
-      ref={sectionRef}
-      className={`dev-section reveal-section ${isVisible ? "is-visible" : ""}`}
-    >
+    <section id="publications" className="dev-section">
       <span className="section-meta">Research &amp; Credentials</span>
       <h2 className="section-heading">Publications &amp; Certifications</h2>
 

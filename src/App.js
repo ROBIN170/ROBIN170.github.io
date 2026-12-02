@@ -77,12 +77,12 @@ function App() {
     setPaletteQuery("");
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.scrollIntoView({ behavior: "auto", block: "start" });
     }
   }, []);
 
   const scrollToTop = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   }, []);
 
   useEffect(() => {
@@ -228,7 +228,7 @@ function App() {
         .app-floating-dock {
           position: fixed;
           bottom: 1.5rem;
-          right: 1.5rem;
+          left: 1.5rem;
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -249,10 +249,9 @@ function App() {
           justify-content: center;
           font-size: 0.95rem;
           box-shadow: 0 10px 25px rgba(2, 6, 23, 0.45);
-          transition: transform 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+          transition: border-color 0.22s ease, color 0.22s ease;
         }
         .dock-action-btn:hover {
-          transform: translateY(-3px);
           border-color: #38bdf8;
           color: #38bdf8;
         }
@@ -270,10 +269,6 @@ function App() {
           align-items: center;
           justify-content: center;
           box-shadow: 0 10px 28px rgba(56, 189, 248, 0.3);
-          transition: transform 0.22s ease;
-        }
-        .progress-ring-btn:hover {
-          transform: translateY(-3px) scale(1.05);
         }
         .progress-ring-svg {
           position: absolute;

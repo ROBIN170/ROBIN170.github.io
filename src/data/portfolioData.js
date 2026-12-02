@@ -4,12 +4,13 @@ export const portfolioData = {
     lastName: "Ngeukeu Mekenguim",
     fullName: "Robinson Bradley Ngeukeu Mekenguim",
     initials: "RN",
+    avatarUrl: process.env.PUBLIC_URL + "/profil_compressed.jpg",
     role: "Machine Learning Engineer",
     tagline:
       "Machine Learning Engineer & AI Researcher building reliable models for healthcare, speech processing, and full-stack intelligent systems.",
     email: "ngeukeurobinson@gmail.com",
-    phone: "+33 06 64 69 86 71",
-    address: "35 rue Roche-Genes, 63170 Aubière, France",
+    phone: "+33 0X 64 6X 86 X1",
+    address: "Aubière, France",
     resumeUrl: process.env.PUBLIC_URL + "/resume.pdf",
     socials: {
       github: "https://github.com/ROBIN170",

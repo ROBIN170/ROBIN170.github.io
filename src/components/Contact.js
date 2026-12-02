@@ -1,10 +1,8 @@
 import React from "react";
 import { portfolioData } from "../data/portfolioData";
-import { useScrollReveal } from "../hooks/useScrollReveal";
 
 export default function Contact({ onCopy }) {
   const { personal } = portfolioData;
-  const [sectionRef, isVisible] = useScrollReveal();
 
   const handleCopy = (value, label) => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -16,11 +14,7 @@ export default function Contact({ onCopy }) {
   };
 
   return (
-    <section
-      id="contact"
-      ref={sectionRef}
-      className={`dev-section contact-section reveal-section ${isVisible ? "is-visible" : ""}`}
-    >
+    <section id="contact" className="dev-section contact-section">
       <span className="section-meta">Get In Touch</span>
       <h2 className="section-heading">Contact</h2>
 
