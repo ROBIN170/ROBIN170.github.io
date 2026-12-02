@@ -142,7 +142,7 @@ export default function Sidebar({ activeSection, theme, onToggleTheme }) {
         </div>
 
         <div className="sidebar-footer">
-          <p>Built with React &bull; Hosted on GitHub Pages</p>
+          <p>All Rights Reserved</p>
         </div>
       </aside>
     </>
